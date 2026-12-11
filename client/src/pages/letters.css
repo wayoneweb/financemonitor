@@ -1,0 +1,19 @@
+/* Letters & certificates (printed on WayOne letterhead) */
+.letter { min-height: 240mm; }
+.letter .doc-head { margin-bottom: 4mm; }
+
+.letter-plain-head { display: flex; justify-content: flex-end; gap: 16px; padding-top: 38mm; font-size: 12px; color: #111; }
+.letter-plain-head div { font-weight: 600; }
+
+.letter-to { margin-top: 8mm; font-size: 13px; line-height: 1.5; }
+.letter-subject { margin: 8mm 0 5mm; font-weight: 800; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+
+.letter-body { font-size: 13.5px; line-height: 1.75; color: #111; }
+.letter-body p { margin: 0 0 4mm; text-align: justify; white-space: pre-wrap; }
+
+.letter-sign { margin-top: 14mm; font-size: 13px; line-height: 1.5; color: #111; }
+.letter-sign-space { height: 16mm; }
+
+.letter-foot { margin-top: 16mm; padding-top: 6px; border-top: 1px solid #111; font-size: 10.5px; color: #555; text-align: center; }
+
+.letter-page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 12px; }

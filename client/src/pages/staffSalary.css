@@ -1,0 +1,99 @@
+/* Salary page layout: stepper + one panel at a time, summary stays visible on desktop */
+.sal-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 14px 16px; }
+.sal-who { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.sal-who .t-main { font-size: 16px; font-weight: 700; }
+.sal-month { display: flex; align-items: center; gap: 6px; }
+.sal-month .lbl { min-width: 128px; text-align: center; font-weight: 700; }
+.sal-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--surface-3); color: var(--text-2); }
+.sal-pill.ok { background: var(--green-soft); color: var(--green-strong); }
+.sal-pill.warn { background: var(--warn-soft); color: var(--warn); }
+.sal-pill.done { background: var(--green); color: #fff; }
+
+.sal-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; margin-top: 16px; }
+@media (max-width: 960px) { .sal-layout { grid-template-columns: 1fr; } }
+
+.sal-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 8px; }
+.sal-step { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); text-align: left; min-width: 0; }
+.sal-step .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: var(--surface-3); flex-shrink: 0; }
+.sal-step .s { min-width: 0; }
+.sal-step .s b { display: block; font-size: 13px; }
+.sal-step .s span { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; }
+.sal-step.on { border-color: var(--text); }
+.sal-step.on .n { background: var(--text); color: #fff; }
+.sal-step.ok .n { background: var(--green); color: #fff; }
+.sal-step.warn .n { background: var(--warn); color: #fff; }
+@media (max-width: 640px) { .sal-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.sal-panel { padding: 18px; }
+.sal-panel h2 { font-size: 18px; margin: 0 0 4px; }
+.sal-panel .lead { color: var(--text-2); font-size: 13px; line-height: 1.5; margin: 0 0 16px; }
+.sal-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+
+.sal-warn { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
+.sal-warn div + div { margin-top: 4px; }
+
+.sal-leave { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; }
+.sal-leave .t { font-weight: 700; }
+.sal-leave .m { color: var(--text-2); font-size: 13px; margin-top: 3px; line-height: 1.45; }
+
+.sal-stepper { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; }
+.sal-stepper button { width: 40px; height: 40px; background: var(--surface); font-size: 18px; }
+.sal-stepper input { width: 70px; height: 40px; text-align: center; border: 0; border-left: 1px solid var(--border); border-right: 1px solid var(--border); font-weight: 700; font-size: 15px; background: var(--surface); }
+
+.sal-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.sal-cal .wd { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; text-align: center; padding: 4px 0; }
+.sal-day { min-height: 64px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); padding: 6px; text-align: left; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sal-day .dn { font-weight: 800; font-size: 14px; }
+.sal-day .ds { font-size: 11px; line-height: 1.25; color: var(--text-2); }
+.sal-day.unmarked { border-style: dashed; color: var(--muted); }
+.sal-day.future { opacity: 0.45; }
+.sal-day.present { background: var(--green-soft); border-color: transparent; }
+.sal-day.half_day { background: #fff7e6; border-color: transparent; }
+.sal-day.absent { background: var(--danger-soft); border-color: transparent; }
+.sal-day.leave { background: #eef2ff; border-color: transparent; }
+.sal-day.holiday, .sal-day.week_off { background: var(--surface-2); }
+.sal-day.sel { outline: 2px solid var(--text); outline-offset: 1px; }
+.sal-cal .blank { min-height: 64px; }
+
+.sal-pick { margin-top: 14px; padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+.sal-pick .t { font-weight: 700; margin-bottom: 10px; }
+.sal-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sal-chip { padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 13px; font-weight: 600; }
+.sal-chip.on { background: var(--text); color: #fff; border-color: var(--text); }
+
+.sal-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: var(--text-2); margin-bottom: 12px; }
+.sal-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+.sal-receipt { border: 1px solid var(--border); border-radius: 12px; padding: 6px 16px; }
+.sal-line { display: flex; align-items: baseline; gap: 8px; padding: 9px 0; font-size: 14px; }
+.sal-line + .sal-line { border-top: 1px dashed var(--border); }
+.sal-line .lab { min-width: 0; flex: 0 1 auto; }
+.sal-line .lab small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; line-height: 1.4; }
+.sal-line .dots { flex: 1 1 auto; min-width: 12px; border-bottom: 1px dotted var(--border-strong); transform: translateY(-4px); }
+.sal-line .amt { font-weight: 700; white-space: nowrap; }
+.sal-line.total { font-size: 16px; }
+.sal-line.total .amt { font-size: 18px; }
+.sal-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .sal-cols { grid-template-columns: 1fr; } }
+.sal-cols h4 { margin: 0 0 6px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.sal-field-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; flex-wrap: wrap; }
+.sal-field-row input { width: 130px; height: 36px; text-align: right; }
+
+.sal-aside { position: sticky; top: calc(var(--top-h) + 12px); }
+@media (max-width: 960px) { .sal-aside { position: static; } }
+.sal-net { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.sal-aside .kv-row { padding: 7px 0; }
+.sal-aside .kv-row .k { color: var(--text-2); }
+
+.sal-empty { color: var(--muted); font-size: 14px; padding: 14px 0; }
+
+/* phones: calendar cells show a short code; the legend and the selected-day panel keep the full names */
+.sal-day .ds-short { display: none; }
+@media (max-width: 640px) {
+  .sal-day { min-height: 52px; padding: 5px 4px; align-items: center; text-align: center; }
+  .sal-day .ds-long { display: none; }
+  .sal-day .ds-short { display: block; font-weight: 800; font-size: 14px; color: var(--text); }
+  .sal-day.future .ds-short { color: var(--muted); }
+  .sal-cal { gap: 4px; }
+  .sal-cal .blank { min-height: 52px; }
+}

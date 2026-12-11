@@ -1,0 +1,16 @@
+{
+  "name": "wayone-finance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WayOne Technologies - Finance Manager (React + Node.js + SQLite3)",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -k -n server,client -c blue,yellow \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "serve": "npm run build && npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
